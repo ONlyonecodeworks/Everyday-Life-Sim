@@ -16,7 +16,7 @@ const hud = () => document.getElementById('hud');
 ///
 /// `onPress` fires on pointerdown rather than click: a game control has to
 /// respond the moment the thumb lands, and click waits for the release.
-export function addButton({ icon, label, onPress, onRelease, style = {} }) {
+export function addButton({ icon, label, onPress, onRelease, style = {}, parent = hud() }) {
   const button = document.createElement('button');
   button.className = 'hud-button';
   button.type = 'button';
@@ -39,18 +39,51 @@ export function addButton({ icon, label, onPress, onRelease, style = {} }) {
     }
   }
 
-  hud().appendChild(button);
+  parent.appendChild(button);
   return button;
 }
 
 /// A text readout — score, timer, lives.
-export function addText(text, style = {}) {
+export function addText(text, style = {}, parent = hud()) {
   const element = document.createElement('div');
   element.className = 'hud-text';
   element.textContent = text;
   Object.assign(element.style, { position: 'absolute', ...style });
-  hud().appendChild(element);
+  parent.appendChild(element);
   return element;
+}
+
+/// A labeled range control for settings that should work by touch, pointer and keyboard.
+export function addSlider({ label, min, max, step = 1, value, format = (number) => String(number), onInput, style = {} }) {
+  const element = document.createElement('div');
+  element.className = 'hud-slider';
+  Object.assign(element.style, { position: 'absolute', ...style });
+
+  const heading = document.createElement('span');
+  heading.className = 'hud-slider-heading';
+  heading.textContent = label;
+
+  const output = document.createElement('output');
+  output.className = 'hud-slider-value';
+
+  const input = document.createElement('input');
+  input.type = 'range';
+  input.min = String(min);
+  input.max = String(max);
+  input.step = String(step);
+  input.value = String(value);
+  input.setAttribute('aria-label', label);
+
+  const update = () => {
+    const number = Number(input.value);
+    output.textContent = format(number);
+    onInput?.(number);
+  };
+  input.addEventListener('input', update);
+  element.append(heading, output, input);
+  hud().appendChild(element);
+  update();
+  return { element, input, output };
 }
 
 /// Empties the layer. Call when a scene tears down, or its buttons outlive it.

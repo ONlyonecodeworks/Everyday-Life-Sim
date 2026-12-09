@@ -73,3 +73,841 @@ html, body {
   font-weight: 600;
   color: var(--fg);
 }
+
+
+
+/* Low-poly world simulation HUD. */
+.world-panel {
+  color: #f3f7e8;
+  background: rgba(28, 49, 53, 0.9);
+  border: 1px solid rgba(233, 245, 224, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(23, 42, 44, 0.2);
+  backdrop-filter: blur(8px);
+  white-space: pre-line;
+}
+
+.world-stats,
+.world-resources {
+  max-width: min(250px, 43vw);
+  padding: 10px 13px;
+  font-size: 11px;
+  line-height: 1.65;
+  letter-spacing: 0.025em;
+}
+
+.world-mode,
+.world-help,
+.world-settings-title {
+  color: #f7f4df;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(24, 40, 42, 0.7);
+  pointer-events: none;
+}
+
+.world-mode {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(28, 49, 53, 0.78);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.world-help {
+  width: min(82vw, 560px);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.world-settings-title {
+  width: min(285px, 60vw);
+  color: #fff1c9;
+  text-align: left;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.world-tool-readout {
+  width: min(285px, 60vw);
+  padding: 8px 10px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.world-control {
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(240, 246, 223, 0.42);
+  background-color: rgba(29, 57, 57, 0.88);
+  box-shadow: 0 5px 16px rgba(22, 41, 42, 0.22);
+  backdrop-filter: blur(6px);
+}
+
+.world-tool-active {
+  outline: 2px solid #efc26f;
+  background-color: #a56642;
+}
+
+/* Terrain and source tools share a compact, reachable two-row palette. */
+.world-control-food,
+.world-control-water,
+.world-control-erase,
+.world-control-raise,
+.world-control-lower,
+.world-control-grass,
+.world-control-forest,
+.world-control-terrain-water {
+  left: auto !important;
+}
+
+.world-control-food { right: calc(env(safe-area-inset-right) + 16px) !important; bottom: calc(env(safe-area-inset-bottom) + 18px) !important; }
+.world-control-water { right: calc(env(safe-area-inset-right) + 80px) !important; bottom: calc(env(safe-area-inset-bottom) + 18px) !important; }
+.world-control-erase { right: calc(env(safe-area-inset-right) + 144px) !important; bottom: calc(env(safe-area-inset-bottom) + 18px) !important; }
+.world-control-raise { right: calc(env(safe-area-inset-right) + 208px) !important; bottom: calc(env(safe-area-inset-bottom) + 18px) !important; }
+.world-control-lower { right: calc(env(safe-area-inset-right) + 16px) !important; bottom: calc(env(safe-area-inset-bottom) + 82px) !important; }
+.world-control-grass { right: calc(env(safe-area-inset-right) + 80px) !important; bottom: calc(env(safe-area-inset-bottom) + 82px) !important; }
+.world-control-forest { right: calc(env(safe-area-inset-right) + 144px) !important; bottom: calc(env(safe-area-inset-bottom) + 82px) !important; }
+.world-control-terrain-water { right: calc(env(safe-area-inset-right) + 208px) !important; bottom: calc(env(safe-area-inset-bottom) + 82px) !important; }
+
+.world-control-zoom-in { right: calc(env(safe-area-inset-right) + 16px) !important; bottom: calc(env(safe-area-inset-bottom) + 146px) !important; }
+.world-control-zoom-out { right: calc(env(safe-area-inset-right) + 80px) !important; bottom: calc(env(safe-area-inset-bottom) + 146px) !important; }
+.world-control-shuffle { right: calc(env(safe-area-inset-right) + 144px) !important; bottom: calc(env(safe-area-inset-bottom) + 146px) !important; }
+
+.world-slider {
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  width: min(285px, 60vw);
+  height: 52px;
+  padding: 6px 9px;
+  color: #f7f4df;
+  background: rgba(28, 49, 53, 0.92);
+  border: 1px solid rgba(233, 245, 224, 0.27);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(23, 42, 44, 0.18);
+  touch-action: pan-x;
+}
+
+.hud-slider-heading {
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.hud-slider-value {
+  margin-left: auto;
+  color: #f4cb7d;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-slider input[type="range"] {
+  width: 100%;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: #e9b564;
+  touch-action: pan-x;
+}
+
+.world-slider input[type="range"]:focus-visible {
+  outline: 2px solid #f4cb7d;
+  outline-offset: 2px;
+}
+
+
+
+
+@media (max-width: 760px) {
+  /* The region card carries the most lines, so it gets the wider half and the
+     pair still leaves a gap between them. */
+  .world-stats {
+    max-width: min(250px, 52vw);
+  }
+
+  .world-resources {
+    max-width: min(250px, 38vw);
+  }
+
+  .world-stats,
+  .world-resources {
+    padding: 7px 8px;
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .world-control {
+    width: 46px;
+    height: 46px;
+  }
+
+  /* The two readout cards own the top of the screen; the controls start clear of
+     the taller of them, which can run to nine lines when a forecast wraps. */
+  .world-control-reset,
+  .world-control-pause,
+  .world-control-speed,
+  .world-control-mode {
+    top: calc(env(safe-area-inset-top) + 164px) !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  .world-control-reset { left: calc(50% - 100px) !important; }
+  .world-control-pause { left: calc(50% - 48px) !important; }
+  .world-control-speed { left: calc(50% + 4px) !important; }
+  .world-control-mode { left: calc(50% + 56px) !important; }
+
+  .world-mode {
+    top: calc(env(safe-area-inset-top) + 218px) !important;
+  }
+
+  .world-help {
+    top: calc(env(safe-area-inset-top) + 250px) !important;
+    width: min(92vw, 560px);
+  }
+
+  /* The climate sliders hold the left half above the status readout, so the
+     island tools stack in two columns clear of them. */
+  .world-slider { width: min(285px, 48vw); }
+
+  .world-control-food { right: calc(env(safe-area-inset-right) + 14px) !important; bottom: calc(env(safe-area-inset-bottom) + 14px) !important; }
+  .world-control-water { right: calc(env(safe-area-inset-right) + 68px) !important; bottom: calc(env(safe-area-inset-bottom) + 14px) !important; }
+  .world-control-erase { right: calc(env(safe-area-inset-right) + 14px) !important; bottom: calc(env(safe-area-inset-bottom) + 68px) !important; }
+  .world-control-raise { right: calc(env(safe-area-inset-right) + 68px) !important; bottom: calc(env(safe-area-inset-bottom) + 68px) !important; }
+  .world-control-lower { right: calc(env(safe-area-inset-right) + 14px) !important; bottom: calc(env(safe-area-inset-bottom) + 176px) !important; }
+  .world-control-grass { right: calc(env(safe-area-inset-right) + 68px) !important; bottom: calc(env(safe-area-inset-bottom) + 176px) !important; }
+  .world-control-forest { right: calc(env(safe-area-inset-right) + 14px) !important; bottom: calc(env(safe-area-inset-bottom) + 230px) !important; }
+  .world-control-terrain-water { right: calc(env(safe-area-inset-right) + 68px) !important; bottom: calc(env(safe-area-inset-bottom) + 230px) !important; }
+  /* History sits in the right-hand rail, above the zoom pair. */
+  .world-control-history { top: auto !important; right: calc(env(safe-area-inset-right) + 14px) !important; bottom: calc(env(safe-area-inset-bottom) + 284px) !important; }
+  /* The regions table sits in the same rail, above the history button. */
+  .world-control-regions { top: auto !important; right: calc(env(safe-area-inset-right) + 14px) !important; bottom: calc(env(safe-area-inset-bottom) + 340px) !important; }
+  .world-control-zoom-in { right: calc(env(safe-area-inset-right) + 14px) !important; bottom: calc(env(safe-area-inset-bottom) + 122px) !important; }
+  .world-control-zoom-out { right: calc(env(safe-area-inset-right) + 68px) !important; bottom: calc(env(safe-area-inset-bottom) + 122px) !important; }
+  .world-control-shuffle { right: calc(env(safe-area-inset-right) + 122px) !important; bottom: calc(env(safe-area-inset-bottom) + 122px) !important; }
+  /* The urgent-need toggle sits beside the top control row rather than under it,
+     so it never covers the four buttons there. */
+  .world-control-needs { top: calc(env(safe-area-inset-top) + 164px) !important; right: calc(env(safe-area-inset-right) + 14px) !important; }
+  /* The follow toggle sits in the top control row, beside the mode button. */
+  .world-control-follow { top: calc(env(safe-area-inset-top) + 164px) !important; left: calc(50% + 104px) !important; }
+}
+
+
+
+.world-profile {
+  z-index: 8;
+  width: min(340px, calc(100vw - 32px));
+  padding: 22px 20px 18px;
+  border-radius: 18px;
+  pointer-events: auto;
+}
+
+.world-profile-title {
+  margin: 0 48px 12px 0;
+  color: #fff1c9;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.world-profile-content {
+  color: #f3f7e8;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.world-profile-close {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(240, 246, 223, 0.42);
+  background-color: rgba(29, 57, 57, 0.9);
+}
+
+.world-profile-household {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(233, 245, 224, 0.2);
+}
+
+/* The needs chart sits between the stats and the household ties. */
+.world-profile-chart {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(233, 245, 224, 0.2);
+}
+
+.world-profile-chart-canvas {
+  display: block;
+  width: 100%;
+  height: 96px;
+}
+
+.world-profile-chart-empty {
+  margin: 0;
+  color: rgba(243, 247, 232, 0.72);
+  font-size: 11px;
+}
+
+.world-profile-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  color: #f3f7e8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.world-profile-chart-key::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: middle;
+  background: var(--need-color);
+}
+
+.world-profile-household-title {
+  color: #fff1c9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.world-profile-household-empty {
+  margin: 6px 0 0;
+  color: rgba(243, 247, 232, 0.72);
+  font-size: 11px;
+}
+
+.world-profile-household-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.world-profile-member {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(240, 246, 223, 0.42);
+  border-radius: 999px;
+  background-color: rgba(29, 57, 57, 0.9);
+  color: #f3f7e8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.world-profile-member:focus-visible {
+  outline: 2px solid #f4cb7d;
+  outline-offset: 2px;
+}
+
+/* The regions table: every region side by side, in the history panel's style. */
+.world-regions-panel {
+  z-index: 20;
+  width: min(560px, calc(100vw - 20px));
+  max-height: min(84vh, 640px);
+  overflow-y: auto;
+  padding: 20px 14px 14px;
+  border-radius: 18px;
+  white-space: normal;
+  touch-action: pan-y;
+}
+
+.world-regions-title {
+  margin: 0 48px 4px 0;
+  color: #fff1c9;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.world-regions-subtitle {
+  margin: 0 40px 12px 0;
+  color: rgba(243, 247, 232, 0.76);
+  font-size: 11px;
+}
+
+.world-regions-close {
+  position: absolute !important;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(240, 246, 223, 0.42);
+  background-color: rgba(29, 57, 57, 0.9);
+}
+
+.world-regions-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #f3f7e8;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-regions-table th {
+  padding: 4px 5px 6px;
+  color: #f4cb7d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.world-regions-table td {
+  padding: 7px 5px;
+  border-top: 1px solid rgba(233, 245, 224, 0.14);
+  vertical-align: top;
+  line-height: 1.35;
+}
+
+.world-regions-name {
+  display: block;
+  font-weight: 700;
+}
+
+.world-regions-belt {
+  display: block;
+  color: rgba(243, 247, 232, 0.6);
+  font-size: 9px;
+}
+
+.world-regions-row {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.world-regions-row:hover td,
+.world-regions-row:focus-visible td {
+  background: rgba(233, 245, 224, 0.06);
+}
+
+.world-regions-row:focus-visible {
+  outline: none;
+}
+
+.world-regions-row.is-selected td {
+  background: rgba(239, 194, 111, 0.16);
+  color: #fff1c9;
+}
+
+.world-regions-row.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 #efc26f;
+}
+
+@media (max-width: 560px) {
+  .world-regions-table { font-size: 10px; }
+  .world-regions-table th,
+  .world-regions-table td { padding-left: 3px; padding-right: 3px; }
+}
+
+
+
+.world-library {
+  z-index: 12;
+  width: min(430px, calc(100vw - 28px));
+  max-height: min(78vh, 680px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px;
+  border-radius: 18px;
+  touch-action: pan-y;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.world-library-title {
+  margin: 0 52px 8px 0;
+  color: #fff1c9;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.world-library-copy,
+.world-library-help {
+  color: rgba(243, 247, 232, 0.82);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.world-library-copy { margin-bottom: 18px; }
+.world-library-help { margin-top: 12px; font-size: 10px; }
+
+.world-library-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.world-library-label {
+  display: block;
+  margin: 12px 0 7px;
+  color: #fff1c9;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.world-library-form .world-library-label {
+  margin: 0;
+}
+
+.world-library-input,
+.world-library-select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 9px 11px;
+  border: 1px solid rgba(233, 245, 224, 0.34);
+  border-radius: 10px;
+  color: #f3f7e8;
+  background: rgba(15, 35, 38, 0.92);
+  font: inherit;
+  font-size: 13px;
+  touch-action: manipulation;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.world-library-input:focus-visible,
+.world-library-select:focus-visible {
+  outline: 2px solid #f4cb7d;
+  outline-offset: 2px;
+}
+
+.world-library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+
+.world-library-action {
+  width: auto;
+  min-width: 96px;
+  height: 46px;
+  padding: 0 13px 0 39px;
+  border: 1px solid rgba(240, 246, 223, 0.36);
+  border-radius: 12px;
+  color: #f3f7e8;
+  background-color: rgba(20, 48, 48, 0.98);
+  background-position: 12px center;
+  background-size: 20px;
+  box-shadow: 0 3px 10px rgba(10, 24, 25, 0.18);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.world-library-action:focus-visible {
+  outline: 2px solid #f4cb7d;
+  outline-offset: 2px;
+}
+
+.world-library-action:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.world-library-delete { background-color: rgba(93, 50, 43, 0.96); }
+.world-library-preset { margin-top: 10px; }
+.world-library-status {
+  min-height: 22px;
+  margin-top: 12px;
+  color: #f4cb7d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.world-library-close { z-index: 1; }
+.world-control-worlds { top: calc(env(safe-area-inset-top) + 73px) !important; left: calc(50% + 56px) !important; }
+
+@media (max-width: 760px) {
+  .world-library { padding: 18px; }
+  .world-library-title { font-size: 18px; }
+  .world-library-form { grid-template-columns: 1fr; }
+  .world-library-form .world-library-action { justify-self: start; }
+  .world-library-action { min-height: 44px; }
+  .world-control-worlds { top: calc(env(safe-area-inset-top) + 164px) !important; left: calc(50% + 110px) !important; }
+}
+
+
+
+.world-event-feed {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: min(276px, 46vw);
+  /* Tall enough to read, short enough to clear the status readout below it. */
+  max-height: min(260px, calc(100vh - 590px));
+  overflow: hidden;
+  padding: 9px 10px 7px;
+  pointer-events: auto;
+}
+
+.world-event-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 0 1px 6px 3px;
+  color: #fff1c9;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.world-event-close {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(240, 246, 223, 0.34);
+  background-color: rgba(29, 57, 57, 0.8);
+  background-size: 48%;
+}
+
+.world-event-list {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(205px, calc(100vh - 650px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.world-event-item {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  padding: 5px 6px;
+  border-left: 2px solid #a9c883;
+  border-radius: 0 6px 6px 0;
+  background: rgba(10, 30, 32, 0.35);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.world-event-day {
+  color: #f4cb7d;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.world-event-message { color: #f3f7e8; }
+.world-event-birth { border-left-color: #a9d66e; }
+.world-event-death { border-left-color: #d98b72; }
+.world-event-food { border-left-color: #efbd63; }
+.world-event-water { border-left-color: #75c7dc; }
+.world-event-season { border-left-color: #c5a5d7; }
+.world-event-storm { border-left-color: #7aa7e6; }
+.world-event-heatwave { border-left-color: #ee8f4d; }
+.world-event-coldsnap { border-left-color: #a6e3f2; }
+
+.world-event-empty {
+  padding: 6px 3px 3px;
+  color: rgba(243, 247, 232, 0.72);
+  font-size: 10px;
+}
+
+.world-events-toggle {
+  z-index: 4;
+  overflow: visible;
+}
+
+.world-events-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 246, 221, 0.9);
+  border-radius: 10px;
+  color: #fff7e6;
+  background: #a8553d;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+
+.world-events-badge[hidden] { display: none; }
+
+.world-event-close:focus-visible,
+.world-events-toggle:focus-visible {
+  outline: 2px solid #f4cb7d;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .world-event-feed,
+  .world-events-toggle {
+    top: calc(env(safe-area-inset-top) + 300px) !important;
+  }
+
+  .world-event-feed {
+    /* Fills whatever space is left between the help line and the status readout,
+       so the two can never meet on any screen height. */
+    bottom: calc(env(safe-area-inset-bottom) + 334px) !important;
+    width: min(250px, 47vw);
+    max-height: none;
+    padding: 7px 8px 6px;
+  }
+
+  .world-event-list { max-height: none; }
+  .world-event-item { font-size: 9px; }
+}
+
+
+
+.world-history-panel {
+  z-index: 20;
+  width: min(440px, calc(100vw - 28px));
+  max-height: min(82vh, 620px);
+  overflow-y: auto;
+  padding: 20px 18px 16px;
+  border-radius: 18px;
+  white-space: normal;
+  touch-action: pan-y;
+}
+
+.world-history-title {
+  margin: 0 48px 4px 0;
+  color: #fff1c9;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.world-history-subtitle {
+  margin: 0 40px 14px 0;
+  color: rgba(243, 247, 232, 0.76);
+  font-size: 11px;
+}
+
+.world-history-close {
+  position: absolute !important;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(240, 246, 223, 0.42);
+  background-color: rgba(29, 57, 57, 0.9);
+}
+
+.world-history-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.world-history-series {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 44px;
+  padding: 0 7px 0 30px;
+  border: 1px solid rgba(240, 246, 223, 0.28);
+  border-radius: 11px;
+  color: rgba(243, 247, 232, 0.76);
+  background-color: rgba(15, 35, 38, 0.68);
+  background-position: 8px center;
+  background-size: 16px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.world-history-series.is-selected {
+  border-color: var(--history-color);
+  color: #fff8e6;
+  background-color: rgba(65, 90, 72, 0.82);
+  box-shadow: inset 0 0 0 1px var(--history-color);
+}
+
+.world-history-series:focus-visible,
+.world-history-close:focus-visible,
+.world-control-history:focus-visible {
+  outline: 2px solid #f4cb7d;
+  outline-offset: 2px;
+}
+
+.world-history-series-label { overflow: hidden; text-overflow: ellipsis; }
+.world-history-series-value {
+  margin-left: auto;
+  color: var(--history-color);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-history-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: 10px;
+  background: rgba(8, 27, 30, 0.28);
+}
+
+.world-history-grid { stroke: rgba(243, 247, 232, 0.17); stroke-width: 1; }
+.world-history-axis-label {
+  fill: rgba(243, 247, 232, 0.72);
+  font: 9px -apple-system, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.world-history-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.world-history-point { stroke: rgba(19, 44, 43, 0.95); stroke-width: 1.5; }
+.world-history-caption {
+  min-height: 18px;
+  margin-top: 7px;
+  color: rgba(243, 247, 232, 0.84);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.world-history-empty {
+  padding: 24px 8px;
+  color: rgba(243, 247, 232, 0.76);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .world-history-panel { padding: 17px 13px 13px; }
+  .world-history-title { font-size: 17px; }
+  .world-history-series { gap: 3px; padding-left: 25px; font-size: 9px; }
+  .world-history-series-value { font-size: 9px; }
+}
+
+/* A short phone cannot hold the help line and a readable notice feed at once,
+   so the notices keep the room and the hint steps aside. */
+@media (max-width: 760px) and (max-height: 700px) {
+  .world-help { display: none !important; }
+
+  .world-event-feed,
+  .world-events-toggle {
+    top: calc(env(safe-area-inset-top) + 250px) !important;
+  }
+}
